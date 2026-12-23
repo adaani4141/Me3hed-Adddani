@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معهد الإمام الداني لتعليم القرآن الكريم والعلوم الشرعية</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            darkGreen: '#01472a',
+                            mediumGreen: '#086e42',
+                            lightGreen: '#eef8f2',
+                            gold: '#c59b27',
+                            goldLight: '#f4e8c1',
+                            accentGold: '#d4af37',
+                            blue: '#1b4983',
+                            purple: '#4c2b74',
+                            red: '#7e1823',
+                            brown: '#7d5218'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8faf9;
+            color: #1a2e26;
+            overflow-x: hidden;
+        }
+
+        .font-quran {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Pattern background */
+        .islamic-pattern {
+            background-color: #01472a;
+            background-image: radial-gradient(#c59b27 0.75px, transparent 0.75px), radial-gradient(#c59b27 0.75px, #01472a 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.98;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fceabb 0%, #fccd4d 50%, #c59b27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #d4af37 0%, #c59b27 50%, #9e7913 100%);
+        }
+
+        .card-glow {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-glow:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px -10px rgba(1, 71, 42, 0.2);
+        }
+
+        .arch-header {
+            border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+        }
+        
+        /* Modal animation */
+        .modal-fade {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 antialiased">
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-4 space-x-reverse cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-14 h-14 bg-brand-darkGreen rounded-2xl flex items-center justify-center p-1.5 border-2 border-brand-gold shadow-md">
+                        <!-- Emblem SVG representation of the logo -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-brand-gold fill-current">
+                            <path d="M50 10 C35 25 20 25 20 45 C20 65 35 85 50 90 C65 85 80 65 80 45 C80 25 65 25 50 10 Z" fill="#01472a" stroke="#c59b27" stroke-width="3"/>
+                            <!-- Mosque Dome -->
+                            <path d="M50 25 C42 35 40 45 40 52 L60 52 C60 45 58 35 50 25 Z" fill="#c59b27"/>
+                            <!-- Crescent -->
+                            <path d="M50 15 A3 3 0 1 0 52 18 A2.5 2.5 0 1 1 50 15" fill="#fccd4d"/>
+                            <!-- Open Book -->
+                            <path d="M30 65 Q50 60 50 72 Q50 60 70 65 L70 55 Q50 50 50 62 Q50 50 30 55 Z" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black text-brand-darkGreen tracking-tight">معهد الإمام الداني</h1>
+                        <p class="text-xs sm:text-sm font-semibold text-brand-gold">لتعليم القرآن الكريم والعلوم الشرعية</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 space-x-reverse font-bold text-gray-700">
+                    <a href="#about" class="hover:text-brand-mediumGreen transition-colors">عن المعهد</a>
+                    <a href="#features" class="hover:text-brand-mediumGreen transition-colors">مميزاتنا</a>
+                    <a href="#branches" class="hover:text-brand-mediumGreen transition-colors">الفروع والدورات</a>
+                    <a href="#quran-readings" class="hover:text-brand-mediumGreen transition-colors">روايات القرآن</a>
+                </nav>
+
+                <!-- Actions Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#register" class="bg-brand-darkGreen hover:bg-brand-mediumGreen text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md hover:shadow-lg transition-all duration-200 border border-brand-gold/30">
+                       
+                        سجل الآن
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden text-gray-700 p-2 focus:outline-none" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-3 font-semibold">
+            <a href="#about" class="block py-2 text-gray-700 hover:text-brand-darkGreen" onclick="toggleMobileMenu()">عن المعهد</a>
+            <a href="#features" class="block py-2 text-gray-700 hover:text-brand-darkGreen" onclick="toggleMobileMenu()">مميزاتنا</a>
+            <a href="#branches" class="block py-2 text-gray-700 hover:text-brand-darkGreen" onclick="toggleMobileMenu()">الفروع والدورات</a>
+            <a href="#quran-readings" class="block py-2 text-gray-700 hover:text-brand-darkGreen" onclick="toggleMobileMenu()">روايات القرآن</a>
+        </div>
+    </header>
+
+    <section class="relative islamic-pattern text-white overflow-hidden py-16 lg:py-24 border-b-4 border-brand-gold">
+        <!-- Subtle Glow Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-darkGreen/90 via-transparent to-brand-darkGreen/90 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Right Column: Banner Text -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-brand-gold/40 text-brand-goldLight text-sm font-bold">
+                        <i class="fa-solid fa-star text-xs text-brand-gold"></i>
+                        <span>بالعلم ترتقي الأمّة</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        معهد الإمام الداني
+                        <span class="block text-2xl sm:text-3xl lg:text-4xl mt-3 font-bold gold-gradient-text">
+                            لتعليم القرآن الكريم والعلوم الشرعية
+                        </span>
+                    </h1>
+
+                    <p class="text-emerald-100 text-lg sm:text-xl font-quran leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        « خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ »
+                        <br>
+                        <span class="text-sm font-cairo text-emerald-200 mt-1 block">صرح تعليمي يعنى بترسيخ كتاب الله وفهمه وعلومه الشريفة وفق مناهج علمية موثوقة.</span>
+                    </p>
+
+                    <!-- Quick Values -->
+                    <div class="pt-4 flex flex-wrap justify-center lg:justify-start gap-4 text-sm font-bold text-white">
+                        <span class="bg-emerald-900/60 px-4 py-2 rounded-lg border border-emerald-500/30"><i class="fa-solid fa-book-quran text-brand-gold ml-2"></i>علم</span>
+                        <span class="bg-emerald-900/60 px-4 py-2 rounded-lg border border-emerald-500/30"><i class="fa-solid fa-heart text-brand-gold ml-2"></i>تربية</span>
+                        <span class="bg-emerald-900/60 px-4 py-2 rounded-lg border border-emerald-500/30"><i class="fa-solid fa-gem text-brand-gold ml-2"></i>قيم</span>
+                        <span class="bg-emerald-900/60 px-4 py-2 rounded-lg border border-emerald-500/30"><i class="fa-solid fa-graduation-cap text-brand-gold ml-2"></i>مستقبل أفضل</span>
+                    </div>
+
+                    <div class="pt-6 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#register" class="gold-gradient-bg text-brand-darkGreen font-extrabold px-8 py-4 rounded-xl shadow-lg hover:brightness-110 transition-all text-center text-lg">
+                            انضم إلينا الآن
+                        </a>
+                        <a href="#branches" class="bg-white/10 hover:bg-white/20 text-white font-bold px-8 py-4 rounded-xl border border-white/20 transition-all text-center text-lg">
+                            استكشف أفرع الدراسة
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Left Column: Graphic Badge Component -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-gradient-to-br from-brand-gold/30 to-emerald-900/50 p-4 border-2 border-brand-gold/50 flex items-center justify-center shadow-2xl">
+                        <!-- Inner Decorative Arch Emblem -->
+                        <div class="w-full h-full rounded-full bg-brand-darkGreen flex flex-col items-center justify-center p-6 text-center border-4 border-brand-gold shadow-inner relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-gold/10 rounded-full blur-2xl"></div>
+                            
+                            <i class="fa-solid fa-mosque text-5xl text-brand-gold mb-3"></i>
+                            <h2 class="text-2xl font-black text-white mb-1">معهد الإمام الداني</h2>
+                            <div class="w-24 h-0.5 bg-brand-gold my-2"></div>
+                            <p class="text-xs text-brand-goldLight font-bold">صرح إسلامي متميز للعلوم القرآنية والشرعية</p>
+                            
+                            <div class="mt-4 bg-black/20 px-4 py-2 rounded-full border border-brand-gold/30 text-xs text-emerald-200">
+                                التسجيل مفتوح لجميع المراحل
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-brand-darkGreen sm:text-4xl">ركائز المعهد التعليمية</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-3 rounded-full"></div>
+                <p class="mt-4 text-gray-600 font-semibold">يقدم المعهد تجربة تعليمية فريدة قائمة على الجودة والأصالة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-emerald-50/50 rounded-2xl p-6 border border-emerald-100 text-center card-glow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-brand-darkGreen text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-md">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-2">مناهج معتمدة</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">مناهج علمية رصينة ومؤصلة بإشراف نخبة من الأساتذة والمدرسين المؤهلين.</p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-emerald-50/50 rounded-2xl p-6 border border-emerald-100 text-center card-glow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-brand-darkGreen text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-md">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-2">حلقات تحفيظ</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">حلقات قرآنية متخصصة لضبط وتحفيظ كتاب الله تعالى ومراجعته بإتقان.</p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-emerald-50/50 rounded-2xl p-6 border border-emerald-100 text-center card-glow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-brand-darkGreen text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-md">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-2">دروس شرعية</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">دروس متكاملة في الفقه واللغة العربية ومتون العلوم الشرعية الأساسية.</p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-emerald-50/50 rounded-2xl p-6 border border-emerald-100 text-center card-glow flex flex-col items-center">
+                    <div class="w-16 h-16 bg-brand-darkGreen text-brand-gold rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-md">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-2">بيئة متميزة</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">بيئة تعليمية وتربوية محفزة تشجع على التنافس المحمود والتفوق العلمى.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="branches" class="py-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">الأقسام والدراسات</span>
+                <h2 class="text-3xl font-black text-brand-darkGreen sm:text-4xl mt-1">أفرع معهد الإمام الداني</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-3 rounded-full"></div>
+                <p class="mt-4 text-gray-600 font-semibold">تتنوع أفرع المعهد لتشمل كافة الجوانب القرآنية والشرعية واللغوية</p>
+            </div>
+
+            <!-- Branches Grid with distinct identity colors matching images -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Branch 1: Quran Branch (Green Identity) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-emerald-100 flex flex-col">
+                    <div class="bg-brand-darkGreen p-6 text-white text-center relative border-b-4 border-brand-gold">
+                        <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 border border-brand-gold/30">
+                            <i class="fa-solid fa-book-quran"></i>
+                        </div>
+                        <h3 class="text-2xl font-black">فرع القرآن الكريم</h3>
+                        <p class="text-xs text-brand-goldLight mt-1 font-semibold">تعليم القراءات والروايات القرأنية</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            يعنى هذا الفرع بتحفيظ القرآن الكريم وتجويده مع ضبط الروايات المتواترة على أيدي شيوخ ومتقنين.
+                        </p>
+                        <div class="bg-emerald-50 p-4 rounded-xl mb-6">
+                            <span class="text-xs font-bold text-brand-darkGreen block mb-2"><i class="fa-solid fa-check text-brand-gold ml-1"></i> الروايات المتاحة:</span>
+                            <div class="flex flex-wrap gap-2 text-xs font-bold text-brand-darkGreen">
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-emerald-200">حفص عن عاصم</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-emerald-200">قالون عن نافع</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-emerald-200">ورش عن نافع</span>
+                            </div>
+                        </div>
+                        <button onclick="openRegisterModal('فرع القرآن الكريم')" class="w-full bg-brand-darkGreen hover:bg-brand-mediumGreen text-white font-bold py-3 rounded-xl transition-colors">
+                            التسجيل في هذا الفرع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Branch 2: Tahaji Branch (Blue Identity) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-blue-100 flex flex-col">
+                    <div class="bg-brand-blue p-6 text-white text-center relative border-b-4 border-brand-gold">
+                        <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 border border-brand-gold/30">
+                            <i class="fa-solid fa-spell-check"></i>
+                        </div>
+                        <h3 class="text-2xl font-black">فرع التهجي</h3>
+                        <p class="text-xs text-blue-100 mt-1 font-semibold">التأسيس القويم للنطق والقراءة</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            مخصص للمبتدئين والأطفال لتمكينهم من القراءة الصحيحة بالحركات والأحكام وتأسيس النطق القرآني السليم.
+                        </p>
+                        <div class="bg-blue-50 p-4 rounded-xl mb-6">
+                            <span class="text-xs font-bold text-brand-blue block mb-2"><i class="fa-solid fa-check text-brand-gold ml-1"></i> أهداف الفرع:</span>
+                            <ul class="text-xs font-semibold text-gray-700 space-y-1">
+                                <li>• إتقان حروف الهجاء ومخارجها</li>
+                                <li>• ضبط الترتيل والقراءة من المصحف</li>
+                            </ul>
+                        </div>
+                        <button onclick="openRegisterModal('فرع التهجي')" class="w-full bg-brand-blue hover:opacity-90 text-white font-bold py-3 rounded-xl transition-colors">
+                            التسجيل في هذا الفرع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Branch 3: Fiqh Ibn Ashir (Gold Identity) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-amber-100 flex flex-col">
+                    <div class="bg-brand-brown p-6 text-white text-center relative border-b-4 border-brand-gold">
+                        <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 border border-brand-gold/30">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <h3 class="text-2xl font-black">فرع الفقه (ابن عاشر)</h3>
+                        <p class="text-xs text-amber-100 mt-1 font-semibold">دراسة أصول العبادات والمعاملات</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            تدريس منظومة ابن عاشر الفقهية للراغبين في التفقه في الدين ومعرفة الأحكام الفقهية المعتمدة.
+                        </p>
+                        <div class="bg-amber-50 p-4 rounded-xl mb-6">
+                            <span class="text-xs font-bold text-brand-brown block mb-2"><i class="fa-solid fa-check text-brand-gold ml-1"></i> المحتوى:</span>
+                            <p class="text-xs font-semibold text-gray-700">دراسة منظومة «المرشد المعين على الضروري من علوم الدين»</p>
+                        </div>
+                        <button onclick="openRegisterModal('فرع الفقه (ابن عاشر)')" class="w-full bg-brand-brown hover:opacity-90 text-white font-bold py-3 rounded-xl transition-colors">
+                            التسجيل في هذا الفرع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Branch 4: Fiqh Al-Akhdari (Purple Identity) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-purple-100 flex flex-col">
+                    <div class="bg-brand-purple p-6 text-white text-center relative border-b-4 border-brand-gold">
+                        <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 border border-brand-gold/30">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <h3 class="text-2xl font-black">فرع الفقه (الأخضري)</h3>
+                        <p class="text-xs text-purple-100 mt-1 font-semibold">المستوى التأسيسي الفقهي</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            دراسة متن الأخضري المخصص لتعليم أساسيات الطهارة والصلاة وأحكام السهو بأسلوب مبسط وشامل.
+                        </p>
+                        <div class="bg-purple-50 p-4 rounded-xl mb-6">
+                            <span class="text-xs font-bold text-brand-purple block mb-2"><i class="fa-solid fa-check text-brand-gold ml-1"></i> الفئة المستهدفة:</span>
+                            <p class="text-xs font-semibold text-gray-700">الطلاب والمبتدؤون في دراسة العبادات الشرعية</p>
+                        </div>
+                        <button onclick="openRegisterModal('فرع الفقه (الأخضري)')" class="w-full bg-brand-purple hover:opacity-90 text-white font-bold py-3 rounded-xl transition-colors">
+                            التسجيل في هذا الفرع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Branch 5: Arabic Language Branch (Red Identity) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-red-100 flex flex-col">
+                    <div class="bg-brand-red p-6 text-white text-center relative border-b-4 border-brand-gold">
+                        <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 border border-brand-gold/30">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="text-2xl font-black">فرع اللغة العربية</h3>
+                        <p class="text-xs text-red-100 mt-1 font-semibold">علوم لغة القرآن الكريم</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            تعزيز مهارات النحو والصرف والبلاغة وقواعد الإعراب لتمكين الطالب من فهم لغة القرآن الكريم.
+                        </p>
+                        <div class="bg-red-50 p-4 rounded-xl mb-6">
+                            <span class="text-xs font-bold text-brand-red block mb-2"><i class="fa-solid fa-check text-brand-gold ml-1"></i> الدروس:</span>
+                            <p class="text-xs font-semibold text-gray-700">قواعد النحو، البلاغة القرأنية، والأجرومية</p>
+                        </div>
+                        <button onclick="openRegisterModal('فرع اللغة العربية')" class="w-full bg-brand-red hover:opacity-90 text-white font-bold py-3 rounded-xl transition-colors">
+                            التسجيل في هذا الفرع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Info Card -->
+                <div class="bg-gradient-to-br from-brand-darkGreen to-emerald-900 rounded-3xl p-8 text-white flex flex-col justify-between shadow-lg relative overflow-hidden border-2 border-brand-gold">
+                    <div>
+                        <div class="inline-block bg-brand-gold text-brand-darkGreen px-3 py-1 rounded-full text-xs font-bold mb-4">
+                            استشارة تعليمية
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">هل تحتار في اختيار الفرع المناسب؟</h3>
+                        <p class="text-emerald-100 text-sm leading-relaxed">
+                            يمكن لمعلمينا وموجهينا المساعدة في تحديد مستواك واختيار المسار التعليمي الأنسب لك أو لأطفالك.
+                        </p>
+                    </div>
+                    <button onclick="openConsultModal()" class="mt-8 bg-white hover:bg-brand-goldLight text-brand-darkGreen font-extrabold py-3 rounded-xl transition-colors text-center shadow">
+                        تواصل مع موجه علمي
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="quran-readings" class="py-16 bg-white border-t border-b border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="bg-emerald-100 text-brand-darkGreen px-4 py-1.5 rounded-full text-xs font-bold">إتقان وضبط</span>
+                <h2 class="text-3xl font-extrabold text-brand-darkGreen sm:text-4xl mt-3">روايات القرآن الكريم المعتمَدة</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-3 rounded-full"></div>
+                <p class="mt-4 text-gray-600 font-semibold">يتيح المعهد حفظ وإتقان القرآن الكريم ببرامج مخصصة لمختلف الروايات والقراءات</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Hafs Card -->
+                <div class="bg-gradient-to-b from-emerald-50 to-white rounded-2xl p-6 border-2 border-brand-gold/40 text-center relative card-glow">
+                    <div class="w-14 h-14 mx-auto bg-brand-darkGreen text-brand-gold rounded-full flex items-center justify-center text-xl mb-4 font-black shadow">
+                        ١
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-1">رواية حفص عن عاصم</h3>
+                    <p class="text-xs text-brand-gold font-bold mb-4">فرع القرآن الكريم</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        الرواية الأكثر انتشاراً، يدرس فيها الطالب مخارج الحروف وأحكام التجويد الأساسية والتطبيق العملي للمصحف الشريف.
+                    </p>
+                </div>
+
+                <!-- Qalun Card -->
+                <div class="bg-gradient-to-b from-emerald-50 to-white rounded-2xl p-6 border-2 border-brand-gold/40 text-center relative card-glow">
+                    <div class="w-14 h-14 mx-auto bg-brand-darkGreen text-brand-gold rounded-full flex items-center justify-center text-xl mb-4 font-black shadow">
+                        ٢
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-1">رواية قالون عن نافع</h3>
+                    <p class="text-xs text-brand-gold font-bold mb-4">فرع القرآن الكريم</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        تلقين ودراسة أحكام رواية قالون من طريق الشاطبية مع التركيز على أصول الرواية والضم والإدغام والهمزات.
+                    </p>
+                </div>
+
+                <!-- Warsh Card -->
+                <div class="bg-gradient-to-b from-emerald-50 to-white rounded-2xl p-6 border-2 border-brand-gold/40 text-center relative card-glow">
+                    <div class="w-14 h-14 mx-auto bg-brand-darkGreen text-brand-gold rounded-full flex items-center justify-center text-xl mb-4 font-black shadow">
+                        ٣
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkGreen mb-1">رواية ورش عن نافع</h3>
+                    <p class="text-xs text-brand-gold font-bold mb-4">قراءة نافع المدني</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        عناية خاصة بأحكام ترقيق الراءات وتغليظ اللامات والنقل والمدود وفق قواعد الإمام ورش عن نافع.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="py-16 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
+                <div class="islamic-pattern p-8 text-center text-white relative">
+                    <h2 class="text-3xl font-black mb-2">استمارة التسجيل الإلكتروني</h2>
+                    <p class="text-emerald-100 text-sm">قم بتعبئة البيانات التالية للالتحاق بمعهد الإمام الداني</p>
+                </div>
+
+                <form id="registrationForm" onsubmit="handleRegistration(event)" class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Student Name -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">اسم الطالب / الطالبة كاملًا *</label>
+                            <input type="text" required placeholder="أدخل الاسم الثلاثي" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-mediumGreen focus:border-transparent outline-none transition">
+                        </div>
+
+                        <!-- Age -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">العمر *</label>
+                            <input type="number" min="5" max="80" required placeholder="مثال: 12" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-mediumGreen focus:border-transparent outline-none transition">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">رقم الهاتف / الواتساب *</label>
+                            <input type="tel" required placeholder="00XXXXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-mediumGreen focus:border-transparent outline-none transition">
+                        </div>
+
+                        <!-- Branch Selection -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">الفرع المراد الانضمام إليه *</label>
+                            <select id="branchSelect" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-mediumGreen focus:border-transparent outline-none transition bg-white">
+                                <option value="">اختر الفرع...</option>
+                                <option value="فرع القرآن الكريم">فرع القرآن الكريم</option>
+                                <option value="فرع التهجي">فرع التهجي</option>
+                                <option value="فرع الفقه (ابن عاشر)">فرع الفقه (ابن عاشر)</option>
+                                <option value="فرع الفقه (الأخضري)">فرع الفقه (الأخضري)</option>
+                                <option value="فرع اللغة العربية">فرع اللغة العربية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Quran Reading Selection (Optional/Conditional) -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">الرواية المطلوبة (في حال اختيار فرع القرآن)</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-mediumGreen focus:border-transparent outline-none transition bg-white">
+                            <option value="غير محدد">اختر الرواية...</option>
+                            <option value="رواية حفص عن عاصم">رواية حفص عن عاصم</option>
+                            <option value="رواية قالون عن نافع">رواية قالون عن نافع</option>
+                            <option value="رواية ورش عن نافع">رواية ورش عن نافع</option>
+                        </select>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">ملاحظات أو حفظ سابق إن وجد</label>
+                        <textarea rows="3" placeholder="اذكر مقدار الحفظ السابق أو أي ملاحظات أخرى..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-mediumGreen focus:border-transparent outline-none transition"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-brand-darkGreen hover:bg-brand-mediumGreen text-white font-extrabold py-4 rounded-xl shadow-lg transition-all text-lg border border-brand-gold/40">
+                        تأكيد وإرسال طلب التسجيل
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-darkGreen text-white border-t-4 border-brand-gold pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-emerald-800">
+                <!-- Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-brand-gold border border-brand-gold">
+                            <i class="fa-solid fa-mosque"></i>
+                        </div>
+                        <span class="text-xl font-black">معهد الإمام الداني</span>
+                    </div>
+                    <p class="text-emerald-200 text-sm leading-relaxed">
+                        مؤسسة تعليمية تعنى بتدريس القرآن الكريم والعلوم الشرعية واللغة العربية وفق مناهج إسلامية أصيلة.
+                    </p>
+                </div>
+
+                <!-- Quick links -->
+                <div>
+                    <h4 class="text-lg font-bold text-brand-gold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm text-emerald-100">
+                        <li><a href="#about" class="hover:text-brand-gold transition-colors">عن المعهد</a></li>
+                        <li><a href="#branches" class="hover:text-brand-gold transition-colors">أفرع الدراسة</a></li>
+                        <li><a href="#quran-readings" class="hover:text-brand-gold transition-colors">روايات القرآن الكريم</a></li>
+                        <li><a href="#register" class="hover:text-brand-gold transition-colors">التسجيل والالتحاق</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold text-brand-gold mb-4">التواصل والدعم</h4>
+                    <ul class="space-y-2 text-sm text-emerald-100">
+                        <li><i class="fa-solid fa-phone text-brand-gold ml-2"></i> التواصل المباشر متوفر عبر الاستمارة</li>
+                        <li><i class="fa-solid fa-location-dot text-brand-gold ml-2"></i> مقر المعهد الرئيسي</li>
+                        <li><i class="fa-solid fa-envelope text-brand-gold ml-2"></i> adaani4141@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-emerald-300">
+                <p>© جميع الحقوق محفوظة لمعهد الإمام الداني لتعليم القرآن الكريم والعلوم الشرعية</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="statusModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center modal-fade shadow-2xl border-2 border-brand-gold">
+            <div class="w-16 h-16 bg-emerald-100 text-brand-darkGreen rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-brand-darkGreen mb-2" id="modalTitle">تم إرسال الطلب بنجاح!</h3>
+            <p class="text-gray-600 text-sm mb-6" id="modalMessage">شكرًا لاهتمامك بالتسجيل في معهد الإمام الداني. يتواصل معك فريق القبول والتسجيل قريبًا.</p>
+            <button onclick="closeModal()" class="w-full bg-brand-darkGreen text-white font-bold py-3 rounded-xl hover:bg-brand-mediumGreen transition-colors">
+                حسناً
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Open Modal with Branch Pre-selected
+        function openRegisterModal(branchName) {
+            const selectElement = document.getElementById('branchSelect');
+            if (selectElement) {
+                selectElement.value = branchName;
+            }
+            const registerSection = document.getElementById('register');
+            registerSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Consult Modal Function
+        function openConsultModal() {
+            document.getElementById('modalTitle').innerText = 'طلب استشارة تعليمية';
+            document.getElementById('modalMessage').innerText = 'تم استلام طلبك للتواصل مع موجه علمي. سيتم التواصل معك عبر الهاتف للتوجيه المناسب.';
+            document.getElementById('statusModal').classList.remove('hidden');
+        }
+
+        // Handle Registration Submission
+        function handleRegistration(event) {
+            event.preventDefault();
+            document.getElementById('modalTitle').innerText = 'تم تسجيل الطلب بنجاح!';
+            document.getElementById('modalMessage').innerText = 'شكرًا لاهتمامك بالتسجيل في معهد الإمام الداني. تم استلام بياناتك وسيتواصل معك قسم القبول قريباً.';
+            document.getElementById('statusModal').classList.remove('hidden');
+            document.getElementById('registrationForm').reset();
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('statusModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
